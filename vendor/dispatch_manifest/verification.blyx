@@ -1,0 +1,57 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use dispatch_manifest;
+
+pub fn dispatch_manifest_verify_install() -> i64 {
+    let mut state = dispatch_manifest_start();
+    state = dispatch_manifest_step(state, "stops", 3.0);
+    if (dispatch_manifest_command(state)) != "open_manifest" { return 1; }
+    state = dispatch_manifest_step(state, "scan", 0.0);
+    if (dispatch_manifest_command(state)) != "accept_scan" { return 2; }
+    state = dispatch_manifest_step(state, "remove", 2.0);
+    if (dispatch_manifest_command(state)) != "remove_stops" { return 3; }
+    state = dispatch_manifest_step(state, "depart", 0.0);
+    if (dispatch_manifest_command(state)) != "seal_manifest" { return 4; }
+    state = dispatch_manifest_step(state, "return", 0.0);
+    if (dispatch_manifest_command(state)) != "close_route" { return 5; }
+    if (len(dispatch_manifest_step([], "bad", 0.0))) != 0 { return 6; }
+    if (dispatch_manifest_command(dispatch_manifest_step(dispatch_manifest_start(), "unrecognized", 0.0))) != "reject" { return 7; }
+    if (len(dispatch_manifest_replay(args_new(), [1]))) != 0 { return 8; }
+    let mut events = args_new();
+    events = args_push(events, "stops");
+    events = args_push(events, "scan");
+    events = args_push(events, "remove");
+    events = args_push(events, "depart");
+    events = args_push(events, "return");
+    if (dispatch_manifest_command(dispatch_manifest_replay(events, [3, 0, 2, 0, 0]))) != "close_route" { return 9; }
+    let branch_0 = dispatch_manifest_step([0, 0, 0], "stops", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && dispatch_manifest_command(branch_0) == "open_manifest") != true { return 10; }
+    let branch_1 = dispatch_manifest_step([1, 1, 0], "scan", 0.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 0.0 && dispatch_manifest_command(branch_1) == "accept_scan") != true { return 11; }
+    let branch_2 = dispatch_manifest_step([1, 1, 0], "remove", 1.0);
+    if (at(branch_2, 0) == 1.0 && at(branch_2, 1) == 0.0 && dispatch_manifest_command(branch_2) == "remove_stops") != true { return 12; }
+    let branch_3 = dispatch_manifest_step([1, 0, 0], "depart", 0.0);
+    if (at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && dispatch_manifest_command(branch_3) == "seal_manifest") != true { return 13; }
+    let branch_4 = dispatch_manifest_step([2, 0, 0], "return", 0.0);
+    if (at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && dispatch_manifest_command(branch_4) == "close_route") != true { return 14; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn dispatch_manifest_check_name(code: i64) -> str {
+    if code == 1 { return "stops 3.0: open_manifest"; }
+    if code == 2 { return "scan 0.0: accept_scan"; }
+    if code == 3 { return "remove 2.0: remove_stops"; }
+    if code == 4 { return "depart 0.0: seal_manifest"; }
+    if code == 5 { return "return 0.0: close_route"; }
+    if code == 6 { return "len(dispatch_manifest_step([], \"bad\", 0.0))"; }
+    if code == 7 { return "dispatch_manifest_command(dispatch_manifest_step(dispatch_manifest_start(), \"unrecognized\", 0.0))"; }
+    if code == 8 { return "len(dispatch_manifest_replay(args_new(), [1]))"; }
+    if code == 9 { return "dispatch_manifest_command(dispatch_manifest_replay(events, [3, 0, 2, 0, 0]))"; }
+    if code == 10 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && dispatch_manifest_command(branch_0) == \"open_manifest\""; }
+    if code == 11 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 0.0 && dispatch_manifest_command(branch_1) == \"accept_scan\""; }
+    if code == 12 { return "at(branch_2, 0) == 1.0 && at(branch_2, 1) == 0.0 && dispatch_manifest_command(branch_2) == \"remove_stops\""; }
+    if code == 13 { return "at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && dispatch_manifest_command(branch_3) == \"seal_manifest\""; }
+    if code == 14 { return "at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && dispatch_manifest_command(branch_4) == \"close_route\""; }
+    ""
+}

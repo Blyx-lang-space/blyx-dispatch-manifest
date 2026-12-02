@@ -4,7 +4,7 @@
 
 Seal one route manifest only after all listed stops have been scanned or explicitly removed.
 
-Logistics, utilities and production · framework · 0.1.2
+Logistics, utilities and production · framework · 0.1.3
 
 Framework bird: Northern bald ibis.
 
@@ -49,3 +49,20 @@ blyxc native-run dispatch_manifest-demo/main.blyx
 Install with `nest add dispatch_manifest@0.1.2` and import `vendor::dispatch_manifest::dispatch_manifest`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
+
+<!-- blyx-installation-check -->
+## Check the installation
+
+After extracting the Nest archive, run this command from the directory containing `vendor/`. The check uses the Blyx 0.2.3 general native toolchain.
+
+```sh
+blyxc native-run vendor/dispatch_manifest/verify_install.blyx
+```
+
+On success it prints `dispatch_manifest: installation checks passed` and exits with status 0. A failure prints its check number and description on standard error and exits with status 1. The cases exercise the package's state transitions, rejected inputs and replay.
+
+To call the 14 checks from your own Blyx test program, import `vendor::dispatch_manifest::verification` and call `dispatch_manifest_verify_install()`. The function returns zero on success or the first failed check number. Pass the number to `dispatch_manifest_check_name(code)` to retrieve the description.
+
+The [Blyx framework editor source](https://github.com/Rahulchaube1/blyxxxx/tree/framework-editors-2026.12/editors/frameworks) also documents the editor editions.
+
+<!-- /blyx-installation-check -->
