@@ -71,3 +71,7 @@ Run `blyxc native-run vendor/dispatch_manifest/batch_example.blyx` from an extra
 Import `vendor::dispatch_manifest::window`. Start with `dispatch_manifest_cursor()`, then pass the cursor, the first zero-based offset, the events and their values to `dispatch_manifest_replay_window`. Store the returned cursor with your application checkpoint. Resending all or part of the same immutable stream skips every already accepted offset. Give each independent stream its own cursor.
 
 The result contains status, the next absolute offset and the three fields of the framework's state. Status 0 accepts the window, 1 points to the first rejected event, 2 reports a gap and 3 reports an invalid range or unequal input lengths. Offsets fit exactly through 9,007,199,254,740,991. An invalid checkpoint yields an empty vector. The example replays 5 events twice and ends at offset 5 both times.
+
+## Validate a restored state
+
+Reading commands from a saved state now validates the phase, stored value and action with the same checks as an event transition. Call `dispatch_manifest_command(snapshot)` after restoring a checkpoint. It returns `invalid` for corrupt state fields.
